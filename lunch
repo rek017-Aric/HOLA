@@ -1,0 +1,38 @@
+import streamlit as st
+import random
+
+# 設定網頁標題與圖示
+st.set_page_config(page_title="內湖和樂午餐抽籤", page_icon="🍴")
+
+# 標題與視覺設計
+st.title("🍴 內湖和樂總公司 - 午餐抽籤器")
+st.write("還在煩惱 5-8 人要吃什麼嗎？讓程式幫你們決定！")
+
+# 餐廳清單
+options = [
+    "美福 (頂級肉品/自助餐)",
+    "品川蘭 (牛肉麵/家樂福內)",
+    "五花馬 (水餃麵食/LEECCO)",
+    "家樂福美食街 (多樣化選擇)",
+    "洋城義大利餐廳 (INBASE內)",
+    "定食 8 (快速日式定食/家樂福內)",
+    "荖子鍋 (火鍋/家樂福內)",
+    "DA ANTONIO by 隨意鳥地方 (義式/家樂福側)",
+    "スシロー 壽司郎 (需APP預約)",
+    "IKEA 瑞典餐廳 (座位多/免等位)",
+    "訂外送在公司吃 (最省體力)"
+]
+
+# 增加一個美觀的按鈕
+if st.button('🎯 按我隨機抽籤', use_container_width=True):
+    result = random.choice(options)
+    
+    # 抽籤結果顯示
+    st.balloons() # 成功的動畫效果
+    st.success(f"### 今天的午餐首選是：\n ## **{result}**")
+    
+    # 給設計主管的小提示
+    st.info("💡 提示：5-8 人用餐，熱門時段建議先撥個電話確認位置喔！")
+
+# 頁尾資訊
+st.caption("Made with ❤️ for HOLA Team")
